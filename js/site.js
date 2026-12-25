@@ -34,4 +34,54 @@
       show.observe(el);
     }
   }
+
+  // Click effects, unless reduced motion is on.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const layer = document.createElement('div');
+    layer.className = 'sparks';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.append(layer);
+
+    const burst = (x, y) => {
+      const count = 10;
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement('i');
+        const turn = `translate(${x}px, ${y}px) rotate(${(360 / count) * i}deg)`;
+        layer.append(spark);
+        spark.animate([
+          { transform: `${turn} translateX(8px) scaleX(1)`, opacity: 1 },
+          { transform: `${turn} translateX(${i % 2 ? 34 : 46}px) scaleX(0.1)`, opacity: 0 },
+        ], { duration: 520, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)' }).onfinish = () => spark.remove();
+      }
+    };
+
+    addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      burst(e.clientX, e.clientY);
+
+      // Ripple from the exact spot that was pressed.
+      const target = e.target.closest('.btn, .links a, .find a, .nav .resume');
+      if (!target) return;
+      const box = target.getBoundingClientRect();
+      const ring = document.createElement('b');
+      ring.className = 'ripple';
+      ring.style.left = `${e.clientX - box.left}px`;
+      ring.style.top = `${e.clientY - box.top}px`;
+      target.append(ring);
+      ring.animate([
+        { transform: 'translate(-50%, -50%) scale(0)', opacity: 0.45 },
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
+      ], { duration: 650, easing: 'ease-out' }).onfinish = () => ring.remove();
+    });
+
+    // A soft light follows the mouse across cards.
+    for (const card of document.querySelectorAll('.project, .job')) {
+      card.classList.add('lit');
+      card.addEventListener('pointermove', (e) => {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - box.left}px`);
+        card.style.setProperty('--y', `${e.clientY - box.top}px`);
+      });
+    }
+  }
 }
