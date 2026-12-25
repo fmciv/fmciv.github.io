@@ -6,7 +6,7 @@ Frankie Cappello's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There 
 |---|---|
 | `index.html` | Home: work, about, contact |
 | `intex.html`, `roomie.html`, `career-launchpad.html` | Project case studies |
-| `resume.html` | Resume, with a print button |
+| `resume.html` | Resume |
 | `css/style.css` | All styling. The colors are at the top. |
 | `js/site.js` | Menu bar and fade-in effects |
 | `img/`, `fonts/` | Headshot, screenshots and the Manrope font |
