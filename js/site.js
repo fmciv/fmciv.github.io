@@ -28,7 +28,7 @@
         show.unobserve(e.target);
       }
     }, { rootMargin: '0px 0px -8% 0px' });
-    for (const el of document.querySelectorAll('.head, .project, .now-grid, .job, .skills, .contact .wrap, .path ol, .figure')) {
+    for (const el of document.querySelectorAll('.head, .project, .now-grid, .values, .job, .skills, .contact .wrap, .path ol, .figure')) {
       if (el.getBoundingClientRect().top < innerHeight) continue;
       el.classList.add('fade', 'wait');
       show.observe(el);
@@ -43,15 +43,16 @@
     document.body.append(layer);
 
     const burst = (x, y) => {
-      const count = 10;
+      const count = 12;
       for (let i = 0; i < count; i++) {
         const spark = document.createElement('i');
         const turn = `translate(${x}px, ${y}px) rotate(${(360 / count) * i}deg)`;
         layer.append(spark);
         spark.animate([
-          { transform: `${turn} translateX(8px) scaleX(1)`, opacity: 1 },
-          { transform: `${turn} translateX(${i % 2 ? 34 : 46}px) scaleX(0.1)`, opacity: 0 },
-        ], { duration: 520, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)' }).onfinish = () => spark.remove();
+          { transform: `${turn} translateX(10px) scaleX(1)`, opacity: 1 },
+          { opacity: 1, offset: 0.45 },
+          { transform: `${turn} translateX(${i % 2 ? 42 : 60}px) scaleX(0.1)`, opacity: 0 },
+        ], { duration: 620, easing: 'ease-out' }).onfinish = () => spark.remove();
       }
     };
 
@@ -69,13 +70,13 @@
       ring.style.top = `${e.clientY - box.top}px`;
       target.append(ring);
       ring.animate([
-        { transform: 'translate(-50%, -50%) scale(0)', opacity: 0.45 },
+        { transform: 'translate(-50%, -50%) scale(0)', opacity: 0.35 },
         { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
       ], { duration: 650, easing: 'ease-out' }).onfinish = () => ring.remove();
     });
 
     // A soft light follows the mouse across cards.
-    for (const card of document.querySelectorAll('.project, .job')) {
+    for (const card of document.querySelectorAll('.project, .job, .values')) {
       card.classList.add('lit');
       card.addEventListener('pointermove', (e) => {
         const box = card.getBoundingClientRect();

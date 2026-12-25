@@ -120,6 +120,9 @@ section { padding-block: clamp(64px, 8vw, 104px); }
 .facts div:first-child { border-top: 0; }
 .facts dt { font-weight: 600; }
 .facts dd { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.values { display: grid; grid-template-columns: auto 1fr; gap: 12px clamp(24px, 5vw, 64px); align-items: center; margin-top: clamp(44px, 6vw, 68px); padding: clamp(26px, 4vw, 40px); }
+.values h3 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); letter-spacing: -0.03em; color: var(--accent); }
+.values p { margin: 0; color: var(--muted); font-size: 1.08rem; }
 .sub { margin: clamp(56px, 7vw, 84px) 0 26px; font-size: clamp(1.55rem, 2.8vw, 1.95rem); }
 .job { padding: 28px 26px; }
 .job .fig { margin: 0; font-size: 2.9rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; color: var(--accent); }
@@ -180,7 +183,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 /* Click effects (js/site.js draws the sparks and ripples) */
 .sparks { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
-.sparks i { position: absolute; left: 0; top: -1px; width: 14px; height: 2.5px; border-radius: 2px; background: var(--accent); transform-origin: 0 50%; }
+.sparks i { position: absolute; left: 0; top: -1px; width: 16px; height: 3px; border-radius: 3px; background: #c4f5eb; transform-origin: 0 50%; }
 .btn, .links a, .find a, .nav .resume { position: relative; overflow: hidden; }
 .ripple { position: absolute; width: 440px; height: 440px; border-radius: 50%; background: currentColor; pointer-events: none; }
 .btn:active, .links a:active, .find a:active, .nav .resume:active { scale: 0.95; }
@@ -194,7 +197,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding-block: 112px 56px; }
   .down { display: none; }
   .photo { justify-self: start; max-width: 320px; }
-  .now-grid, .case-grid, .figure { grid-template-columns: 1fr; }
+  .values, .now-grid, .case-grid, .figure { grid-template-columns: 1fr; }
   .side .facts { position: static; }
   .path ol { grid-template-columns: 1fr; }
   .path li, .path li.private { margin-left: 8px; padding: 0 0 26px 28px; border-top: 0; border-left: 2px solid var(--accent-2); }
