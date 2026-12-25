@@ -186,6 +186,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .fade { transition: opacity 0.6s ease-out, translate 0.6s ease-out; }
 .fade.wait { opacity: 0; translate: 0 18px; }
 
+/* Email picker */
+.mail { width: min(400px, calc(100vw - 32px)); padding: 28px; color: var(--text); background-color: var(--card); }
+.mail::backdrop { background: rgb(4 7 11 / 0.72); backdrop-filter: blur(4px); }
+.mail h2 { font-size: 1.5rem; }
+.mail p { margin: 6px 0 20px; color: var(--muted); }
+.mail-list { display: grid; gap: 10px; }
+.mail-list .btn { width: 100%; background: var(--card-2); }
+.mail-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 1.15rem; cursor: pointer; }
+.mail-close:hover { color: var(--text); background: var(--card-2); }
+
 /* Click effects (js/site.js draws the sparks and ripples) */
 .sparks { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
 .sparks i { position: absolute; left: 0; top: -1px; width: 16px; height: 3px; border-radius: 3px; background: #c4f5eb; transform-origin: 0 50%; }
@@ -224,7 +234,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print {
   :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; --line: #999; --accent: #000; color-scheme: light; }
-  .nav, footer, .sparks, .no-print { display: none !important; }
+  .nav, footer, .sparks, .mail, .no-print { display: none !important; }
   body { font-size: 10pt; line-height: 1.32; }
   .cv { margin: 0; padding: 0; border: 0; max-width: none; }
   .cv-wrap { padding: 0; }

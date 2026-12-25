@@ -85,4 +85,28 @@
       });
     }
   }
+
+  // Email links open a small picker. Without this script they open the mail app.
+  const mail = document.querySelector('.mail');
+  if (mail?.showModal) {
+    const label = mail.querySelector('[data-copy] span');
+    for (const a of document.querySelectorAll('a[href^="mailto:"]:not([data-app])')) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        label.textContent = 'Copy address';
+        mail.showModal();
+      });
+    }
+    mail.querySelector('.mail-close').addEventListener('click', () => mail.close());
+    mail.addEventListener('click', (e) => { if (e.target === mail) mail.close(); });
+    for (const a of mail.querySelectorAll('a')) a.addEventListener('click', () => mail.close());
+    mail.querySelector('[data-copy]').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText(e.currentTarget.dataset.copy);
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = 'Select the address above to copy it';
+      }
+    });
+  }
 }
