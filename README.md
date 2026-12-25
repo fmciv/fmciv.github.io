@@ -1,1 +1,13 @@
 # fmciv.github.io
+
+Frankie Cappello's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There is no build step.
+
+| File | What it is |
+|---|---|
+| `index.html` | Home: work, about, contact |
+| `intex.html`, `roomie.html`, `career-launchpad.html` | Project case studies |
+| `resume.html` | Resume, with a print button |
+| `css/style.css` | All styling. The colors are at the top. |
+| `img/` | Headshot and screenshots |
+
+To edit, change a file and push to `main`.
